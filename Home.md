@@ -48,3 +48,36 @@ The second one is to **calculate** a new value using the previous value of the s
 
 USE FUNCTION BASED ON THE CURRENT VALUE!
 
+## Probs
+
+We don't know yet how to reuse react component.
+
+`function Btn( props ){ console.log(props); return ( <button style={{/*...*/}}>{props.text}</button> ); }`
+
+`// console shows an object, which is a props called`
+
+`function App(){ return ( <Btn text="save" /> <Btn text="confirm" /> ); }`
+
+Using components with props allows developers to reuse the same components that include needed elements such as its style multiple times.
+
+As the App function above shows, it is possible to send whichever properties to the object called 'props' that is used as the only argument for the component function.
+
+Since the props object consists of properties sent from App function, it is possible to describe this like below.
+
+`function Btn( {text} ){ console.log(props); return ( <button style={{/*...*/}}>{text}</button> ); }`
+
+ALTHOUGH one specific element other than others cloning the same component is reassigned, all the elements related are being re-rendered!
+
+At this point, it is useful to MEMORIZE the once-created features of the component, thus the browser won't re-render those unnecessarily unless it is changed.
+
+Here we can use MEMO imported from "react".
+
+`import { memo, useState } from "react";`
+
+`function Btn({text, changeValue}){ return ( <button onClick={changeValue} style={{/*...*/}}>{text}</button> ); }`
+
+`// if props don't change, a component doesn't need to be re-rendered!`
+
+`const MemorizedBtn = memo(Btn); // memorized versions of Btn`
+
+`function App(){ const [value, setValue] = useState("save changes"); const changeValue = () => setValue("revert changes"); return ( <div className="App"> <div><MemorizedBtn text={value} changeValue={changeValue} /><MemorizedBtn text="continue" /></div> </div> ); }`
