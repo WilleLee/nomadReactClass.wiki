@@ -48,7 +48,7 @@ The second one is to **calculate** a new value using the previous value of the s
 
 USE FUNCTION BASED ON THE CURRENT VALUE!
 
-## Probs
+## Props
 
 We don't know yet how to reuse react component.
 
